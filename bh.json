@@ -1,0 +1,66 @@
+/**
+ * Black Hole Theme
+ * Transparent background + realistic accretion disk
+ * Compatible with Kettu / BetterDiscord / Vencord
+ */
+
+:root {
+  --blackhole-size: 900px;
+  --blackhole-glow: rgba(255,120,0,0.6);
+}
+
+/* Make Discord background transparent */
+body,
+.appMount-2yBXZl,
+.bg-1QIAus,
+.layer-86YKbF {
+  background: transparent !important;
+}
+
+/* Black hole overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: var(--blackhole-size);
+  height: var(--blackhole-size);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+
+  background:
+    radial-gradient(circle at center,
+      rgba(0,0,0,1) 0%,
+      rgba(0,0,0,1) 14%,
+      rgba(10,10,10,0.95) 16%,
+      rgba(255,140,0,0.7) 18%,
+      rgba(255,80,0,0.6) 22%,
+      rgba(255,200,120,0.4) 25%,
+      rgba(255,120,0,0.25) 30%,
+      rgba(0,0,0,0) 40%
+    ),
+    conic-gradient(
+      from 0deg,
+      rgba(255,200,120,0.6),
+      rgba(255,120,0,0.5),
+      rgba(255,80,0,0.4),
+      rgba(255,200,120,0.6)
+    );
+
+  filter: blur(1.5px);
+  animation: blackholeSpin 40s linear infinite;
+  opacity: 0.9;
+}
+
+/* Accretion disk rotation */
+@keyframes blackholeSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Keep UI above the black hole */
+#app-mount * {
+  position: relative;
+  z-index: 1;
+}
